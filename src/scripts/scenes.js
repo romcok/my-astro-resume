@@ -270,7 +270,9 @@ document.querySelectorAll("[data-scene=flow]").forEach((c) => {
     }
     const [kind, start, jobs, done] = RUNS[run],
       out = ease((END - t) / 0.4);
-    const k = Math.max(o.w / 440, o.h / 250);
+    /* in a wide panel the steps stay whole and the lines between them get longer by e */
+    const k = Math.min(o.w / 440, o.h / 226),
+      e = Math.max(0, (o.w / k - 440) / 2 - 12);
     g.clearRect(0, 0, o.w, o.h);
     g.save();
     g.translate((o.w - 440 * k) / 2, (o.h - 250 * k) / 2);
@@ -316,17 +318,24 @@ document.querySelectorAll("[data-scene=flow]").forEach((c) => {
     const all = [0, 1, 2].every((i) => t > STOP[i] + 0.5),
       pop = ease((t - 4.2) / 0.3);
     YS.forEach((y, i) => {
-      const len = 28 + Math.abs(y - 125);
-      flow([132, 125, 160, y, 146], len, ease((t - 0.7) / 0.6), "#f97316");
+      const len = 28 + e + Math.abs(y - 125);
       flow(
-        [318, y, 346, 125, 332],
+        [132 - e, 125, 160, y, 146 - e / 2],
+        len,
+        ease((t - 0.7) / 0.6),
+        "#f97316",
+      );
+      flow(
+        [318, y, 346 + e, 125, 332 + e / 2],
         len,
         ease((t - STOP[i]) / 0.5),
-        grad(318, 0, 346, 0),
+        grad(318, 0, 346 + e, 0),
       );
     });
     /* what starts it */
     const born = ease(t / 0.35);
+    g.save();
+    g.translate(-e, 0);
     card(8, 101, 124, 48);
     g.save();
     g.globalAlpha = Math.min(born, out);
@@ -339,6 +348,7 @@ document.querySelectorAll("[data-scene=flow]").forEach((c) => {
     g.stroke(icon[kind]);
     g.restore();
     text(start, 43, 125.5, "#18181b", 600);
+    g.restore();
     g.restore();
     /* agents */
     YS.forEach((y, i) => {
@@ -386,6 +396,7 @@ document.querySelectorAll("[data-scene=flow]").forEach((c) => {
       g.restore();
     });
     /* done */
+    g.translate(e, 0);
     card(346, 86, 86, 78);
     g.globalAlpha = 1;
     g.fillStyle = "#e4e4e9";
