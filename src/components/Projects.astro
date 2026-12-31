@@ -1,0 +1,62 @@
+---
+import { projects } from "@me/content";
+import Coins from "./scenes/Coins.astro";
+import Lanes from "./scenes/Lanes.astro";
+import Route from "./scenes/Route.astro";
+import Shop from "./scenes/Shop.astro";
+import Split from "./scenes/Split.astro";
+
+const drawings = {
+  shop: Shop,
+  coins: Coins,
+  route: Route,
+  split: Split,
+  lanes: Lanes,
+};
+---
+
+<section class="projects">
+  <h2 class="sr">Work</h2>
+  {projects.map(({ scene, size, name, url, role, years, text }) => {
+    const Drawing =
+      scene in drawings ? drawings[scene as keyof typeof drawings] : null;
+    return (
+      <article class:list={["project", size]}>
+        <div class="scene">
+          {Drawing ? (
+            <Drawing />
+          ) : (
+            <canvas data-scene={scene} aria-hidden="true" />
+          )}
+        </div>
+        <h3>
+          {url ? (
+            <a href={url} target="_blank" rel="noopener">
+              {name}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M8 5h11v11M19 5L5 19" />
+              </svg>
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        <div class="meta">
+          <span>{role}</span>
+          <span>{years}</span>
+        </div>
+        <p>{text}</p>
+      </article>
+    );
+  })}
+</section>
+
+<script src="../scripts/scenes.js"></script>

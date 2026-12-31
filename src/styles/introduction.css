@@ -1,0 +1,239 @@
+.hi {
+  height: 2rem;
+  margin-bottom: 0.375rem;
+  overflow: hidden;
+  font-size: 1.25rem;
+  line-height: 2rem;
+  color: var(--ink);
+}
+.hi ul {
+  animation: hi 12s infinite var(--ease);
+}
+@keyframes hi {
+  0%,
+  20% {
+    transform: none;
+  }
+  25%,
+  45% {
+    transform: translateY(-2rem);
+  }
+  50%,
+  70% {
+    transform: translateY(-4rem);
+  }
+  75%,
+  95% {
+    transform: translateY(-6rem);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* The heading is a drawing with soft corners (title.svg) used as a mask over the gradient, the text itself stays in the page. */
+.top h2 {
+  width: min(100%, calc(var(--w) * 0.003034em));
+  aspect-ratio: var(--w) / var(--h);
+  margin: 0.14em 0 0.3em;
+  overflow: hidden;
+  font-size: clamp(2.75rem, 6.1vw, 5rem);
+  line-height: 1.08;
+  font-weight: 700;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(90deg, var(--blue), var(--violet) 50%, #6366f1);
+  background-size: 160% 100%;
+  mask: var(--title) 0 0/100% 100% no-repeat;
+  animation: drift 6s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.typed {
+  display: flex;
+  margin-top: 0.5rem;
+  font-size: clamp(1.0625rem, 2.45vw, 2rem);
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fold {
+  display: block;
+  overflow: hidden;
+}
+.cursor {
+  width: 2px;
+  margin: 0.2em 0 0.2em 3px;
+  background: var(--orange);
+  animation: blink 1.6s steps(2, jump-none) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.about {
+  max-width: 43rem;
+  margin-top: 1.75rem;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #3f3f46;
+  text-wrap: pretty;
+  hyphens: none;
+}
+.about p + p {
+  margin-top: 0.75rem;
+}
+.lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+.free {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2.25rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: 1.125rem;
+  background: #f4f4f6;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.free svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #8b5cf6;
+}
+.free b {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+.free a {
+  flex: none;
+  margin-left: auto;
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.625rem;
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.free a:hover {
+  background: #3f3f46;
+}
+
+@media (max-width: 1279px) {
+  .top h2 {
+    font-size: clamp(3rem, 5.6vw, 4.5rem);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .top h2 {
+    font-size: min(9.4vw, 5rem);
+  }
+  .typed {
+    font-size: min(4.1vw, 2rem);
+  }
+}
+@media (max-width: 639px) {
+  .top h2 {
+    font-size: min(12.4vw, 3.25rem);
+  }
+  .typed {
+    font-size: min(4.55vw, 1.25rem);
+  }
+  .about {
+    margin-top: 1.25rem;
+    font-size: 1.125rem;
+  }
+  .free {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    align-items: flex-start;
+  }
+  .free div {
+    flex: 1 1 12rem;
+  }
+  .free a {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+}
+@container (max-width:35.99rem) {
+  .about {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+}
+/* text beside the box */
+@container (min-width:36rem) {
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 16.5rem;
+    gap: 2.5rem;
+    margin-top: 1.75rem;
+  }
+  .intro.alone {
+    grid-template-columns: 1fr;
+  }
+  .about {
+    margin: 0;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  .free {
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    gap: 1.125rem;
+    margin: 0;
+    padding: 1.25rem;
+  }
+  .free a {
+    width: 100%;
+    margin: 0;
+    text-align: center;
+  }
+}
+/* an even right edge, only where the column is wide enough for it */
+@container (min-width:40rem) {
+  .about {
+    text-align: justify;
+    hyphens: manual;
+  }
+}
+@container (min-width:36rem) and (max-width:46rem) {
+  .intro {
+    grid-template-columns: 1fr 15rem;
+    gap: 1.5rem;
+  }
+  .about {
+    font-size: 1rem;
+  }
+  .free {
+    padding: 1rem;
+    font-size: 0.9375rem;
+  }
+  .free b {
+    font-size: 0.9375rem;
+  }
+  .free svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+}

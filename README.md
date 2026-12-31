@@ -1,69 +1,45 @@
-# Hi, I am Roman. This is my Personal Resume Page.
+# My personal page
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/romcok/my-astro-landing)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/romcok/my-astro-landing)
+The source of [resume.romcok.com](https://resume.romcok.com), built with [Astro](https://astro.build). No UI framework, only HTML, CSS and a few small scripts.
 
-This repository contains the source code for my resume website generated using the JSON Resume format, a community-driven standard for representing resume data in JSON. All resume details are stored in the `resume.json` file following the JSON Resume schema, making it easy to update and maintain.
+![The example page](./assets/screenshot.png)
 
-![basics](./assets/screenshot.png)
-> Just rename and change example files in root folder to get your personal resume.
+## Make it yours
 
-## 🔧 Configuration
-```JSON
-{
-  "title": "Here is Roman",
-  "description": "I am building serverless cloud solutions.",
-  "photoImage": "photo.jpg",
-  "available": false,
-  "availabilityTitle": "Available to Consulting Engagements",
-  "availabilityDescription": "",
-  "badgeImage": "",
-  "badgeLink": "",
-  "cloudflareToken": "",
-  "cloudflareAnalyticsToken": "",
-  "githubAccount": "https://github.com/romcok",
-  "githubRepository": "https://github.com/romcok/my-astro-resume"
-}
-```
-
-## 🚀 Example
-View an example [here](https://resume.romcok.com)
-
-
-## 👷 Installation
-
-Run the following command in your terminal ***(If you don't have pnpm use npm instead)***
+The repository holds only an example person. Your own texts and pictures live in the folder `my`, which Git ignores, so they never end up in your public repository.
 
 ```bash
-pnpm install
+cp -r example my
 ```
 
-Once the packages are installed you are ready to run astro. Astro comes with a built-in development server that has everything you need for project development. The astro dev command will start the local development server so that you can see your new website in action for the very first time.
+Then change the files in `my`. The page is built from `my` when it exists, otherwise from `example`.
 
-```bash
-pnpm dev
-```
+| File            | What it is                                                                    |
+| :-------------- | :---------------------------------------------------------------------------- |
+| `content.ts`    | All texts and links                                                           |
+| `portrait.webp` | Your portrait, 726 x 1196 px, cut out with a transparent background           |
+| `dots.webp`     | The dots around the portrait, 1035 x 1389 px, transparent                     |
+| `badge.png`     | The badge in the corner                                                       |
+| `title.svg`     | The big heading as a drawing, it is what gives the letters their soft corners |
 
-## 🚚 Deployment
+The drawings of the projects are in `src/scripts/scenes.js` and `src/components/scenes`. The glass buttons on the portrait are a WebGL shader in `src/scripts/glass.js`, browsers without WebGL 2 get a plain CSS version.
 
-```bash
-pnpm run login
-pnpm run deploy
-```
+## Commands
 
-## 🧞 Commands
+| Command            | Action                                              |
+| :----------------- | :-------------------------------------------------- |
+| `pnpm install`     | Installs dependencies                               |
+| `pnpm run dev`     | Starts a local server at `localhost:4321`           |
+| `pnpm run build`   | Checks the types and builds the site into `./dist/` |
+| `pnpm run preview` | Shows the built site locally                        |
+| `pnpm run deploy`  | Builds the site and puts it on Cloudflare           |
 
-All commands are run from the root of the project, from a terminal:
+You need Node 22.23.4 or newer.
 
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
+## Deployment
 
+The build is a plain static site, so any static hosting will do. `wrangler.jsonc` is ready for Cloudflare Workers: change `name` to your own and run `pnpm run deploy` on the computer where you have your `my` folder. A build started from the repository itself would publish the example.
 
 ## License
-This module is released under the MIT License.
+
+The code is released under the [MIT License](./LICENSE.md).

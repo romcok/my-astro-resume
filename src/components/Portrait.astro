@@ -1,0 +1,31 @@
+---
+/* Three layers: dots behind, coloured copies of the outline (the echo) and the portrait itself.
+   Without scripts CSS masks draw the same picture, see styles/portrait.css and scripts/portrait.js. */
+import portrait from "@me/portrait.webp";
+import dots from "@me/dots.webp";
+
+const copies = [4, 3, 2, 1].flatMap((n) =>
+  ["left", "right"].map((side) => ({ n, side })),
+);
+---
+
+<div
+  class="portrait"
+  style={`--cut:url(${portrait.src});--dots:url(${dots.src})`}
+  data-cut={portrait.src}
+  data-dots={dots.src}
+>
+  <div class="clip sky">
+    <div class="man">
+      <div class="dots"></div>
+    </div>
+  </div>
+  <div class="clip me">
+    <div class="man">
+      {copies.map(({ n, side }) => (
+        <i class={side} style={`--n:${n}`} data-n={n} />
+      ))}
+      <b></b>
+    </div>
+  </div>
+</div>

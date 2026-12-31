@@ -1,0 +1,32 @@
+---
+/* Four icons on liquid glass. The tooltip says the address, a click on the first one copies the email. */
+import { profiles, site } from "@me/content";
+import Icon from "./Icon.astro";
+---
+
+<div class="dock">
+  <button
+    class="item"
+    data-says={site.email}
+    data-copy
+    aria-label={`Copy email, ${site.email}`}
+  >
+    <Icon name="email" />
+  </button>
+  {profiles.map(({ name, handle, url, icon }) => (
+    <a
+      class="item"
+      href={url}
+      target="_blank"
+      rel="noopener"
+      data-says={handle}
+      aria-label={`${name}, ${handle}`}
+    >
+      <Icon name={icon} />
+    </a>
+  ))}
+  <div class="tip" aria-hidden="true">
+    <span></span>
+  </div>
+  <span class="sr" role="status"></span>
+</div>

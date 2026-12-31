@@ -1,82 +1,112 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-.-left-3-5 {
-  left: -0.85rem;
+:root {
+  --ink: #18181b;
+  --soft: #52525b;
+  --dim: #71717a;
+  --line: #e4e4e7;
+  --side: #f2f2f3;
+  --blue: #3b82f6;
+  --violet: #a855f7;
+  --orange: #f97316;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font:
+    400 1.0625rem/1.65 "Inter Variable",
+    system-ui,
+    sans-serif;
+  color: var(--soft);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+svg,
+canvas,
+img {
+  display: block;
+}
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* only for screen readers */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-.animated-gradient-short {
-  animation: animatedGradientShort 5s infinite ease;
-  animation-fill-mode: both;
-  animation-direction: alternate;
-  background-clip: text;
-  color: transparent; 
+main {
+  margin-left: 28rem;
+  padding: 4rem 4.5rem 5rem;
+}
+.wrap {
+  max-width: 54rem;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+footer {
+  margin-top: 4.5rem;
+  line-height: 2;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--dim);
 }
 
-@keyframes animatedGradientShort {
-  0%, 100% {
-    background-size: 100%;
+@media (max-width: 1279px) {
+  main {
+    margin-left: 22rem;
+    padding: 3.5rem 3rem 4rem;
   }
-
-  50% {
-    background-size: 40%;
+}
+@media (max-width: 1023px) {
+  main {
+    margin: 0;
+    padding: 3rem 2.5rem;
   }
 }
-
-.animated-gradient {
-  animation: animatedGradient 2s infinite ease;
-  animation-fill-mode: both;
-  animation-direction: alternate;
-  background-clip: text;
-  color: transparent; 
-}
-
-@keyframes animatedGradient {
-  0%, 100% {
-    background-size: 100%;
+@media (max-width: 639px) {
+  body {
+    font-size: 1rem;
   }
-
-  50% {
-    background-size: 250%;
+  main {
+    padding: 2.25rem 1.25rem 3rem;
   }
 }
-
-.gradient-text-short {
-  @apply text-transparent bg-clip-text;
-  @apply bg-gradient-to-r;
-  @apply from-blue-500 via-purple-500 to-indigo-500;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
-
-.gradient-text {
-  @apply text-transparent bg-clip-text;
-  @apply bg-gradient-to-r;
-  @apply from-blue-500 to-indigo-500 via-purple-500;
-}
-
-/* DaisyUI */
-/*
-.avatar img {
-    height: 100%;
-    width: 100%;
-    -o-object-fit: cover;
-    object-fit: cover;
-}
-.avatar img {
-    height: 100%;
-    width: 100%;
-    -o-object-fit: cover;
-    object-fit: cover;
-}
-.mask {
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-}
-.mask-squircle {
-    -webkit-mask-image: url("data:image/svg+xml,%3csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M100 0C20 0 0 20 0 100s20 100 100 100 100-20 100-100S180 0 100 0Z'/%3e%3c/svg%3e");
-    mask-image: url("data:image/svg+xml,%3csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M100 0C20 0 0 20 0 100s20 100 100 100 100-20 100-100S180 0 100 0Z'/%3e%3c/svg%3e");
-}*/
