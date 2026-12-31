@@ -1,0 +1,444 @@
+/* The page as panels on a grey background. The other files set up what is inside of them. */
+:root {
+  --panel: #fff;
+  --side: #fff;
+  --round: 1.5rem;
+}
+body {
+  background: #ececef;
+}
+
+/* panels in the sidebar */
+.side {
+  gap: 1rem;
+  padding: 1rem 0 1rem 1rem;
+  background: none;
+  border: 0;
+  overflow: visible auto;
+}
+.portrait {
+  margin: 0;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+.contact {
+  margin: -6rem 0 2.25rem;
+}
+.badge {
+  left: 2rem;
+  top: 2rem;
+}
+.topics {
+  align-self: stretch;
+  width: auto;
+  margin: 0;
+  padding: 1.375rem 1.5rem 1.125rem;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+.scene,
+.free {
+  border-radius: var(--round);
+}
+@media (min-width: 1024px) and (max-height: 819px) {
+  .topics {
+    padding-block: 1rem 0.75rem;
+  }
+  .topics a {
+    padding-block: 0.3125rem;
+  }
+}
+@media (max-width: 1023px) {
+  .side {
+    padding: 0.75rem 0.75rem 0;
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 639px) {
+  .topics {
+    padding: 1.25rem;
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .side {
+    grid-template-columns: 22rem 1fr;
+    column-gap: 0.75rem;
+    place-content: stretch;
+    justify-items: stretch;
+  }
+  .portrait {
+    grid-row: 1;
+    margin: 0;
+    height: 30rem;
+  }
+  .topics {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+    align-content: center;
+    padding: 1.5rem;
+  }
+  .contact {
+    left: 11.75rem;
+    bottom: 2.75rem;
+  }
+}
+
+.topics svg {
+  background: #f4f4f6;
+}
+.topics a:hover {
+  background: #f4f4f6;
+}
+main {
+  padding: 1rem;
+}
+.about {
+  max-width: 48rem;
+}
+.wrap {
+  max-width: none;
+}
+a.corner[href] {
+  top: 1rem;
+  right: 1rem;
+  border-top-right-radius: var(--round);
+  overflow: hidden;
+}
+.top,
+.intro {
+  padding-inline: 2.5rem;
+  background: var(--panel);
+}
+.top {
+  padding-top: 2.5rem;
+  border-radius: var(--round) var(--round) 0 0;
+}
+.wrap .intro {
+  margin: 0;
+  padding-block: 1.75rem 2.5rem;
+  border-radius: 0 0 var(--round) var(--round);
+}
+.projects {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.project {
+  padding: 0.75rem 0.75rem 1.5rem;
+  border-radius: var(--round);
+  background: var(--panel);
+}
+.project .scene {
+  border-radius: 1rem;
+}
+.project > :not(.scene) {
+  margin-inline: 0.75rem;
+}
+footer {
+  margin: 1.5rem 0 0.75rem;
+}
+@media (max-width: 1023px) {
+  main {
+    padding: 0.75rem;
+  }
+  .projects {
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+}
+@media (max-width: 639px) {
+  .top,
+  .intro {
+    padding-inline: 1.25rem;
+  }
+  .top {
+    padding-top: 1.5rem;
+  }
+  .wrap .intro {
+    padding-block: 1.25rem;
+  }
+  .top h2 {
+    font-size: min(11.6vw, 3.25rem);
+  }
+  .typed {
+    font-size: min(4.2vw, 1.25rem);
+  }
+}
+@media (max-width: 1023px) {
+  a.corner[href] {
+    top: 0.75rem;
+    right: 0.75rem;
+    border-top-right-radius: var(--round);
+    overflow: hidden;
+  }
+}
+
+/* the moving network lies behind everything, scripts/network.js */
+.network {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+:is(.portrait, .topics, .project) {
+  box-shadow:
+    0 1px 2px rgb(24 24 27 / 0.05),
+    0 10px 30px -6px rgb(24 24 27 / 0.13);
+}
+@media (min-width: 1024px) {
+  .side {
+    width: 31rem;
+    padding-right: 3rem;
+    pointer-events: none;
+  }
+  .side > * {
+    pointer-events: auto;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .side {
+    width: 25rem;
+  }
+}
+.free > div {
+  width: 100%;
+}
+.hi {
+  width: fit-content;
+}
+
+/* the heading and the introduction are one panel, each part cuts its shadow off where they meet */
+.top,
+.intro {
+  position: relative;
+}
+.top {
+  box-shadow:
+    0 1px 2px rgb(24 24 27 / 0.05),
+    0 10px 30px -6px rgb(24 24 27 / 0.13);
+  clip-path: inset(-40px -40px 0 -40px);
+}
+.intro {
+  box-shadow:
+    0 1px 2px rgb(24 24 27 / 0.05),
+    0 10px 30px -6px rgb(24 24 27 / 0.13);
+  clip-path: inset(0 -40px -40px -40px);
+}
+@container (min-width: 36rem) {
+  .intro {
+    grid-template-columns: minmax(0, 48rem) minmax(16.5rem, 1fr);
+    gap: 2rem;
+  }
+  .free {
+    align-self: stretch;
+    justify-content: space-between;
+    padding: 1.25rem;
+  }
+}
+@container (min-width: 36rem) and (max-width: 46rem) {
+  .intro {
+    grid-template-columns: 1fr 15rem;
+    gap: 1.5rem;
+  }
+}
+@container (min-width: 72rem) {
+  .intro {
+    grid-template-columns: minmax(0, 54rem) minmax(20rem, 1fr);
+  }
+  .about {
+    max-width: none;
+    font-size: 1.1875rem;
+  }
+}
+.wrap .intro {
+  margin-top: -1px;
+}
+.free {
+  gap: 0.75rem;
+}
+.free > div {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+@container (min-width: 36rem) and (max-width: 46rem) {
+  .about {
+    font-size: 0.9375rem;
+  }
+}
+/* the chat in the consulting panel, scripts/chat.js adds the messages */
+.chat {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 6.5rem;
+  margin: 0.25rem -0.25rem 0;
+  overflow: hidden;
+  mask: linear-gradient(transparent, #000 1.75rem);
+}
+.chat ul {
+  position: absolute;
+  inset: auto 0.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0 0 0.125rem;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.chat li {
+  display: block;
+  align-self: flex-start;
+  max-width: 95%;
+  padding: 0.4375rem 0.75rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  background: #fff;
+  color: var(--ink);
+  transform-origin: 0 100%;
+  text-wrap: balance;
+}
+.chat li.mine {
+  align-self: flex-end;
+  border-radius: 1rem 1rem 0.25rem;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  color: #fff;
+  transform-origin: 100% 100%;
+}
+.chat li.first:not(:first-child) {
+  margin-top: 0.625rem;
+}
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  height: 1.18rem;
+  padding: 0 0.125rem;
+}
+.typing b {
+  color: inherit;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  margin: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  animation: dot 1s infinite;
+}
+.typing b:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing b:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes dot {
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+  60% {
+    opacity: 0.35;
+    translate: 0;
+  }
+}
+@media (max-width: 639px) {
+  .free > div {
+    flex: 1 1 100%;
+  }
+  .chat {
+    flex: none;
+    height: 9.5rem;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .portrait {
+    max-height: 36rem;
+  }
+}
+@media (min-width: 1280px) {
+  .portrait {
+    max-height: 44rem;
+  }
+}
+/* the three small projects: calmer texts, all of similar height */
+.third .scene {
+  aspect-ratio: 7/4;
+}
+.project.third {
+  padding-bottom: 1.125rem;
+}
+.project.third h3 {
+  margin-top: 0.875rem;
+  font-size: 1.0625rem;
+}
+.third .meta {
+  gap: 0 0.75rem;
+  margin-top: 0.125rem;
+  font-size: 0.8125rem;
+}
+.third p {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.short {
+  display: none;
+}
+.third .meta {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+@container (max-width: 58rem) {
+  .third .meta .long {
+    display: none;
+  }
+  .third .meta .short {
+    display: inline;
+  }
+}
+@container (max-width: 46rem) {
+  .third .meta {
+    gap: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+}
+@media (max-width: 767px) {
+  .third .meta .long.long {
+    display: inline;
+  }
+  .third .meta .short.short {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .project.third {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
+    column-gap: 0.5rem;
+    padding-bottom: 0.75rem;
+  }
+  .third .scene {
+    grid-row: 1 / -1;
+  }
+  .project.third h3 {
+    align-self: end;
+    margin-top: 0;
+  }
+}
+@media (max-width: 639px) {
+  .projects {
+    gap: 0.75rem;
+  }
+  .third p {
+    font-size: 0.9375rem;
+  }
+  .third .meta {
+    font-size: 0.875rem;
+  }
+  .third .scene {
+    aspect-ratio: 2/1;
+  }
+}

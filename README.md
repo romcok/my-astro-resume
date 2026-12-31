@@ -22,7 +22,7 @@ Then change the files in `my`. The page is built from `my` when it exists, other
 | `badge.png`     | The badge in the corner                                                       |
 | `title.svg`     | The big heading as a drawing, it is what gives the letters their soft corners |
 
-The drawings of the projects are in `src/scripts/scenes.js` and `src/components/scenes`. The glass buttons on the portrait are a WebGL shader in `src/scripts/glass.js`, browsers without WebGL 2 get a plain CSS version.
+The moving network behind the panels is in `src/scripts/network.js` and the chat in `src/scripts/chat.js`, its talks are part of `content.ts`. The drawings of the projects are in `src/scripts/scenes.js` and `src/components/scenes`. The glass buttons on the portrait are a WebGL shader in `src/scripts/glass.js`, browsers without WebGL 2 get a plain CSS version.
 
 ## Commands
 

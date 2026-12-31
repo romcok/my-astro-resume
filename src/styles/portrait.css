@@ -74,16 +74,6 @@
   display: none;
 }
 
-/* the lower end of the portrait falls apart into dots */
-.me {
-  mask:
-    linear-gradient(#000 0 0) 0 0/100% calc(100% - 79.5px) no-repeat,
-    url("../assets/fade.svg") 50% 100%/10px 80px repeat-x;
-}
-.sky {
-  mask: linear-gradient(#000 calc(100% - 80px), transparent calc(100% - 4px));
-}
-
 .dots {
   position: absolute;
   inset: -27.4% -45.2%;

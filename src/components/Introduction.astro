@@ -51,7 +51,18 @@ import { about, availability, greetings, lines, site } from "@me/content";
             ></path>
           </svg>
         </b>
-        {availability.text}
+        <p class="sr">{availability.text}</p>
+        <div
+          class="chat"
+          aria-hidden="true"
+          data-talks={JSON.stringify(availability.talks)}
+        >
+          <ul>
+            {availability.talks[0].map((text, i) => (
+              <li class:list={{ mine: i % 2, first: !i }}>{text}</li>
+            ))}
+          </ul>
+        </div>
       </div>
       <a href={`mailto:${site.email}`}>Write to me</a>
     </div>
@@ -59,3 +70,4 @@ import { about, availability, greetings, lines, site } from "@me/content";
 </div>
 
 <script src="../scripts/typed.js"></script>
+<script src="../scripts/chat.js"></script>

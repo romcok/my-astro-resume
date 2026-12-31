@@ -17,7 +17,7 @@ const drawings = {
 
 <section class="projects">
   <h2 class="sr">Work</h2>
-  {projects.map(({ scene, size, name, url, role, years, text }) => {
+  {projects.map(({ scene, size, name, url, role, shortRole, years, text }) => {
     const Drawing =
       scene in drawings ? drawings[scene as keyof typeof drawings] : null;
     return (
@@ -50,7 +50,14 @@ const drawings = {
           )}
         </h3>
         <div class="meta">
-          <span>{role}</span>
+          {shortRole ? (
+            <>
+              <span class="long">{role}</span>
+              <span class="short">{shortRole}</span>
+            </>
+          ) : (
+            <span>{role}</span>
+          )}
           <span>{years}</span>
         </div>
         <p>{text}</p>

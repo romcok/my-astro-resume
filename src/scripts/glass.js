@@ -85,8 +85,6 @@ void main(){
 
 const UP = 76,
   DOWN = 46; /* room above and below the dock */
-const FADE = 80,
-  STEP = 10; /* the dots at the lower end of the portrait, the same as in assets/fade.svg */
 const COLORS = [
   [0.22, "#00e5ff"],
   [0.42, "#3b82f6"],
@@ -175,7 +173,6 @@ export const createGlass = (box, dock, items, calm, active) => {
   mask.src = box.dataset.dots;
 
   /* where everything is, measured again whenever the sidebar changes its size */
-  const veil = document.createElement("canvas");
   let m = null,
     ratio = 2;
   const measure = () => {
@@ -195,42 +192,30 @@ export const createGlass = (box, dock, items, calm, active) => {
       man: rect(man),
       dock: rect(dock),
       at: items.map((e) => e.offsetLeft + e.offsetWidth / 2),
-      background: getComputedStyle(side).backgroundColor,
+      background: getComputedStyle(box).backgroundColor,
     };
     m.top = m.dock.y - UP;
     m.height = m.dock.h + UP + DOWN;
     ratio = clamp(devicePixelRatio, 1, 2);
-    view.width = back.width = veil.width = Math.round(m.width * ratio);
-    view.height = back.height = veil.height = Math.round(m.height * ratio);
+    view.width = back.width = Math.round(m.width * ratio);
+    view.height = back.height = Math.round(m.height * ratio);
     view.style.cssText = `top:${m.top}px;height:${m.height}px`;
     gl.viewport(0, 0, view.width, view.height);
-    /* the lower end of the portrait falls apart into dots */
-    const g = veil.getContext("2d"),
-      from = m.box.y + m.box.h - FADE,
-      x0 = m.box.x + (((m.box.w - STEP) / 2) % STEP) - STEP;
-    g.setTransform(ratio, 0, 0, ratio, 0, -m.top * ratio);
-    g.fillRect(0, m.top, m.width, from - m.top + 0.5);
-    g.beginPath();
-    for (let i = 0; i < 16; i++)
-      for (let x = x0 + (i % 2 ? 0 : STEP / 2); x < m.width + STEP; x += STEP) {
-        const r = 5.3 * (1 - i / 16) ** 0.75,
-          y = from + (i * STEP) / 2 + STEP / 4;
-        g.moveTo(x + r, y);
-        g.arc(x, y, r, 0, 7);
-      }
-    g.fill();
     looked = 0;
     wake();
   };
 
-  /* the same picture as the page shows: dots, echo, portrait and the fade */
+  /* the same picture as the page shows: dots, echo and portrait, cut off where the panel ends */
   const drawScene = () => {
     const { box: f, man: a } = m,
-      g = pen,
-      page = () => g.setTransform(ratio, 0, 0, ratio, 0, -m.top * ratio);
+      g = pen;
     g.setTransform(1, 0, 0, 1, 0, 0);
     g.clearRect(0, 0, back.width, back.height);
-    page();
+    g.setTransform(ratio, 0, 0, ratio, 0, -m.top * ratio);
+    g.save();
+    g.beginPath();
+    g.rect(0, m.top, m.width, f.y + f.h - m.top);
+    g.clip();
     for (const e of man.querySelectorAll("i")) {
       const copy = e.firstElementChild,
         left = e.classList.contains("left"),
@@ -248,18 +233,7 @@ export const createGlass = (box, dock, items, calm, active) => {
     }
     const live = man.querySelector(".live");
     if (live) g.drawImage(live, a.x - a.w * 0.2, a.y, a.w * 1.4, a.h);
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalCompositeOperation = "destination-in";
-    g.drawImage(veil, 0, 0);
     g.globalCompositeOperation = "destination-over";
-    page();
-    const end = f.y + f.h,
-      fade = g.createLinearGradient(0, end - FADE, 0, end - 4),
-      rgb = m.background.match(/[\d.]+/g).slice(0, 3);
-    fade.addColorStop(0, `rgba(${rgb},0)`);
-    fade.addColorStop(1, `rgb(${rgb})`);
-    g.fillStyle = fade;
-    g.fillRect(0, m.top, m.width, m.height);
     if (dots)
       g.drawImage(
         dots,
@@ -268,6 +242,8 @@ export const createGlass = (box, dock, items, calm, active) => {
         a.w * 1.904,
         a.h * 1.548,
       );
+    g.restore();
+    g.globalCompositeOperation = "destination-over";
     g.fillStyle = m.background;
     g.fillRect(0, m.top, m.width, m.height);
     g.globalCompositeOperation = "source-over";

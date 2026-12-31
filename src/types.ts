@@ -20,7 +20,10 @@ export interface About {
 
 export interface Availability {
   title: string;
+  /* Read by screen readers instead of the chat. */
   text: string;
+  /* Short talks for the chat, the visitor starts and you answer. Keep every message under about 24 letters. */
+  talks: string[][];
 }
 
 export interface Badge {
@@ -52,6 +55,8 @@ export interface Project {
   name: string;
   url?: string;
   role: string;
+  /* Used where the whole role does not fit beside the years. */
+  shortRole?: string;
   years: string;
   text: string;
 }

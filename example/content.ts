@@ -47,6 +47,17 @@ export const about: About = {
 export const availability: Availability | null = {
   title: "Available for work",
   text: "Say what people can ask you about. Keep it short.",
+  /* Short talks for the chat. The visitor starts, you answer, and so on. */
+  talks: [
+    [
+      "Can you build a boat?",
+      "What is it for?",
+      "Crossing a puddle.",
+      "Boots will do.",
+    ],
+    ["My plant looks sad.", "Did you water it?", "It is plastic.", "I see."],
+    ["Is it ready?", "Almost.", "You said that before.", "It was true."],
+  ],
 };
 
 export const badge: Badge = {
@@ -145,24 +156,27 @@ export const projects: Project[] = [
     scene: "route",
     size: "third",
     name: "Round Trip",
-    role: "Developer",
-    years: "Since 2017",
-    text: "Five stops, one line and no traffic.",
+    role: "Developer at Example",
+    shortRole: "Dev at Example",
+    years: "2017 - 2019",
+    text: "Five stops, one line and no traffic. The driver always knows which way to go next.",
   },
   {
     scene: "split",
     size: "third",
     name: "Tidy Desk",
-    role: "Developer",
-    years: "Since 2012",
-    text: "A pile of papers that sorts itself.",
+    role: "Developer at Example",
+    shortRole: "Dev at Example",
+    years: "2012 - 2017",
+    text: "A pile of papers that sorts itself. Every sheet ends up where somebody will find it.",
   },
   {
     scene: "lanes",
     size: "third",
     name: "Four Lanes",
-    role: "Developer",
-    years: "Since 2008",
-    text: "Swimmers who never get tired.",
+    role: "Developer at Example",
+    shortRole: "Dev at Example",
+    years: "2008 - 2012",
+    text: "Swimmers who never get tired. Everybody has a lane and nobody has to wait.",
   },
 ];

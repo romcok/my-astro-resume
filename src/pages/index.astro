@@ -8,6 +8,7 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
+  <canvas class="network" aria-hidden="true"></canvas>
   <GithubCorner url={site.repository} />
   <Sidebar />
   <main>
@@ -21,3 +22,5 @@ import Layout from "../layouts/Layout.astro";
     </div>
   </main>
 </Layout>
+
+<script src="../scripts/network.js"></script>
