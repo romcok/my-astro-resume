@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/inter";
+import "../styles/font.css";
 import "../styles/base.css";
 import "../styles/sidebar.css";
 import "../styles/portrait.css";
@@ -7,7 +7,14 @@ import "../styles/dock.css";
 import "../styles/introduction.css";
 import "../styles/projects.css";
 import "../styles/panels.css";
+import "../styles/print.css";
+import inter from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 import { site } from "@me/content";
+import portrait from "@me/portrait.webp";
+import share from "@me/share.jpg";
+import heading from "@me/title.svg";
+
+const picture = new URL(share.src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,6 +29,16 @@ import { site } from "@me/content";
     <meta property="og:url" content={Astro.site} />
     <meta property="og:title" content={site.title} />
     <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={picture} />
+    <meta property="og:image:width" content={String(share.width)} />
+    <meta property="og:image:height" content={String(share.height)} />
+    <meta property="og:image:alt" content={site.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ececef" />
+    {/* what the first screen needs, asked for before the styles say so */}
+    <link rel="preload" as="font" type="font/woff2" href={inter} crossorigin />
+    <link rel="preload" as="image" href={portrait.src} fetchpriority="high" />
+    <link rel="preload" as="image" href={heading.src} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
   </head>

@@ -22,11 +22,16 @@ body {
   background: var(--panel);
 }
 .contact {
-  margin: -6rem 0 2.25rem;
+  margin: -5rem 0 2.25rem;
+}
+.person {
+  /* room for a tooltip that reaches over the edge */
+  margin-inline: -1rem;
+  padding-inline: 1rem;
 }
 .badge {
   left: 2rem;
-  top: 2rem;
+  top: 1rem;
 }
 .topics {
   align-self: stretch;
@@ -54,9 +59,36 @@ body {
     gap: 0.75rem;
   }
 }
+/* phone: the name comes right after the portrait, topics close the page */
 @media (max-width: 639px) {
+  body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+  .side {
+    display: contents;
+  }
+  body main {
+    padding: 0;
+  }
+  .person {
+    flex: none;
+    margin-inline: -0.75rem;
+    padding-inline: 0.75rem;
+  }
+  .portrait {
+    height: min(118vw, 29rem);
+  }
   .topics {
+    order: 1;
     padding: 1.25rem;
+  }
+  footer {
+    order: 2;
+    margin: 0.5rem 0 4.5rem;
   }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -66,8 +98,14 @@ body {
     place-content: stretch;
     justify-items: stretch;
   }
-  .portrait {
+  .person {
     grid-row: 1;
+    margin: 0;
+    padding: 0;
+  }
+  .portrait {
+    align-self: stretch;
+    width: auto;
     margin: 0;
     height: 30rem;
   }
@@ -79,7 +117,7 @@ body {
     padding: 1.5rem;
   }
   .contact {
-    left: 11.75rem;
+    left: 50%;
     bottom: 2.75rem;
   }
 }
@@ -135,9 +173,17 @@ a.corner[href] {
   margin-inline: 0.75rem;
 }
 footer {
-  margin: 1.5rem 0 0.75rem;
+  margin: 0.5rem 1rem 1.25rem 28rem;
+}
+@media (max-width: 1279px) {
+  footer {
+    margin-left: 22rem;
+  }
 }
 @media (max-width: 1023px) {
+  footer {
+    margin: 0 0.75rem 0.75rem;
+  }
   main {
     padding: 0.75rem;
   }
@@ -157,7 +203,7 @@ footer {
   .wrap .intro {
     padding-block: 1.25rem;
   }
-  .top h2 {
+  .title {
     font-size: min(11.6vw, 3.25rem);
   }
   .typed {
@@ -249,7 +295,8 @@ footer {
   }
   .about {
     max-width: none;
-    font-size: 1.1875rem;
+    font-size: var(--l);
+    line-height: 1.5;
   }
 }
 .wrap .intro {
@@ -286,7 +333,7 @@ footer {
   gap: 0.375rem;
   margin: 0;
   padding: 0 0 0.125rem;
-  font-size: 0.875rem;
+  font-size: var(--s);
   line-height: 1.35;
 }
 .chat li {
@@ -303,7 +350,7 @@ footer {
 .chat li.mine {
   align-self: flex-end;
   border-radius: 1rem 1rem 0.25rem;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
   color: #fff;
   transform-origin: 100% 100%;
 }
@@ -371,17 +418,16 @@ footer {
 }
 .project.third h3 {
   margin-top: 0.875rem;
-  font-size: 1.0625rem;
+  font-size: var(--m);
 }
 .third .meta {
   gap: 0 0.75rem;
   margin-top: 0.125rem;
-  font-size: 0.8125rem;
 }
 .third p {
   margin-top: 0.375rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--s);
+  line-height: 1.55;
 }
 .short {
   display: none;
@@ -433,12 +479,55 @@ footer {
     gap: 0.75rem;
   }
   .third p {
-    font-size: 0.9375rem;
+    font-size: var(--m);
+    line-height: 1.65;
   }
-  .third .meta {
-    font-size: 0.875rem;
+  .project.third h3 {
+    font-size: var(--l);
   }
   .third .scene {
     aspect-ratio: 2/1;
+  }
+}
+
+/* contact in reach on a phone, components/Reach.astro */
+.reach {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .reach {
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 3rem;
+    padding: 0 1.25rem 0 1rem;
+    border-radius: 99rem;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px -4px rgb(24 24 27 / 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 1rem);
+    transition:
+      opacity 0.2s,
+      transform 0.35s var(--ease),
+      visibility 0s 0.35s;
+  }
+  .reach.on {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0s;
+  }
+  .reach svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 }

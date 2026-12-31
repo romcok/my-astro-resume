@@ -1,0 +1,104 @@
+/* On paper or saved as PDF the page is a plain resume: the name, contacts, the introduction and the projects. */
+.paper {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 18mm;
+  }
+  body {
+    display: block;
+    padding: 0;
+    background: none;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  body > :not(.side, main),
+  .person > :not(.sr, .paper),
+  .topics,
+  .top,
+  .free,
+  .scene,
+  .projects > h2,
+  .project h3 svg {
+    display: none !important;
+  }
+  .side.side,
+  .person.person,
+  body main,
+  .wrap .intro,
+  .projects.projects,
+  .project.project {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    clip-path: none;
+    background: none;
+  }
+  .person .sr {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-size: 24pt;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .paper {
+    display: block;
+    margin: 4pt 0 14pt;
+  }
+  .about.about {
+    max-width: none;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    text-align: left;
+    hyphens: none;
+  }
+  .projects.projects {
+    margin-top: 18pt;
+  }
+  .project.project {
+    display: grid;
+    grid-template-columns: 48mm 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 0 6mm;
+    padding: 7pt 0;
+    border-top: 0.5pt solid #d4d4d8;
+    break-inside: avoid;
+  }
+  .project.project > * {
+    margin: 0;
+  }
+  .project.project h3 {
+    font-size: 11pt;
+  }
+  .project .meta {
+    display: grid;
+    grid-row: 2;
+    gap: 0 !important;
+    align-content: start;
+    font-size: 9pt !important;
+    white-space: normal;
+  }
+  .project .meta .long.long {
+    display: inline;
+  }
+  .project .meta .short.short {
+    display: none;
+  }
+  .project.project p {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    max-width: none;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+}

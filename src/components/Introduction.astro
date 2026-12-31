@@ -11,11 +11,15 @@ import { about, availability, greetings, lines, site } from "@me/content";
       ))}
     </ul>
   </div>
-  <h2
+  <div
+    class="title"
     style={`--w:${heading.width};--h:${heading.height};--title:url("${heading.src}")`}
   >
-    {site.title}
-  </h2>
+    <h2>{site.title}</h2>
+    {[0, 1, 2].map(() => (
+      <i aria-hidden="true" />
+    ))}
+  </div>
   <p class="sr">{lines.join(" ")}</p>
   <div class="typed" aria-hidden="true" data-lines={JSON.stringify(lines)}>
     <span class="fold">
@@ -69,5 +73,6 @@ import { about, availability, greetings, lines, site } from "@me/content";
   )}
 </div>
 
+<script src="../scripts/title.js"></script>
 <script src="../scripts/typed.js"></script>
 <script src="../scripts/chat.js"></script>

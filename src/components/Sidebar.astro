@@ -1,20 +1,28 @@
 ---
 import { Image } from "astro:assets";
 import badgeImage from "@me/badge.png";
-import { badge, site, topics } from "@me/content";
+import { badge, profiles, site, topics } from "@me/content";
 import Dock from "./Dock.astro";
 import Icon from "./Icon.astro";
 import Portrait from "./Portrait.astro";
+
+/* only for paper, see styles/print.css */
+const contacts = [site.email, ...profiles.slice(0, 2).map(({ url }) => url)]
+  .map((text) => text.replace(/^https:\/\/(www\.)?/, ""))
+  .join(", ");
 ---
 
 <aside class="side">
-  <Portrait />
-  <h1 class="sr">{site.name}</h1>
-  <a class="badge" href={badge.url} target="_blank" rel="noopener">
-    <Image src={badgeImage} alt={badge.alt} height={184} loading="eager" />
-  </a>
-  <div class="contact">
-    <Dock />
+  <div class="person">
+    <Portrait />
+    <h1 class="sr">{site.name}</h1>
+    <p class="paper">{contacts}</p>
+    <a class="badge" href={badge.url} target="_blank" rel="noopener">
+      <Image src={badgeImage} alt={badge.alt} height={184} loading="eager" />
+    </a>
+    <div class="contact">
+      <Dock />
+    </div>
   </div>
   <div class="topics">
     <h2>Write to me about</h2>

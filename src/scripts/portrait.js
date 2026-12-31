@@ -54,6 +54,13 @@ const paint = (bands) => {
 };
 
 /* Short bursts at uneven times. A burst is a few jumps and every jump cuts the drawing somewhere else. Over the eyes and mouth it only trembles. */
+/* The heading slips in every jump together with the portrait, see title.js. */
+const tell = (bands) =>
+  document.dispatchEvent(
+    new CustomEvent("glitch", {
+      detail: Math.max(0, ...bands.map(({ dx }) => Math.abs(dx))),
+    }),
+  );
 let next = 2.4,
   jumps = [],
   kick = 0;
@@ -87,6 +94,7 @@ const glitch = (t) => {
   let shown = null;
   while (jumps.length && t >= jumps[0].at) shown = jumps.shift();
   if (!shown) return;
+  tell(shown.bands);
   paint(shown.bands);
   if (shown.bands.length > 3 && Math.random() < 0.5) dock.shakeOne();
   kick = shown.bands.length ? random(0.1, 0.35) : 0;
@@ -166,7 +174,12 @@ if (!calm) {
   setTimeout(() => (intro = false), 1900);
   new IntersectionObserver(([e]) => {
     seen = e.isIntersecting;
-    if (seen) go();
+    if (seen) return go();
+    /* out of view in the middle of a burst: leave both whole */
+    jumps = [];
+    kick = 0;
+    tell([]);
+    paint([]);
   }).observe(box);
   addEventListener("pointermove", (e) => {
     if (e.pointerType === "mouse") x = Math.min(1, e.clientX / innerWidth);

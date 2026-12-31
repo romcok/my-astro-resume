@@ -113,7 +113,7 @@ const createProgram = (gl) => {
 };
 
 export const createGlass = (box, dock, items, calm, active) => {
-  const side = box.closest(".side"),
+  const side = box.closest(".person"),
     man = box.querySelector(".me .man"),
     view = document.createElement("canvas"),
     back = document.createElement("canvas"),

@@ -24,13 +24,14 @@ const fit = (c, draw) => {
 const loops = [];
 const pointer = (c) => {
   const p = { on: false, x: 0, y: 0 };
-  c.parentElement.addEventListener("pointermove", (e) => {
+  const card = c.closest(".project");
+  card.addEventListener("pointermove", (e) => {
     const r = c.getBoundingClientRect();
     p.x = e.clientX - r.left;
     p.y = e.clientY - r.top;
-    p.on = true;
+    p.on = p.y > 0 && p.y < r.height && p.x > 0 && p.x < r.width;
   });
-  c.parentElement.addEventListener("pointerleave", () => (p.on = false));
+  card.addEventListener("pointerleave", () => (p.on = false));
   return p;
 };
 const mix = (t) =>
@@ -420,9 +421,14 @@ document.querySelectorAll("[data-scene=flow]").forEach((c) => {
   document.fonts?.ready.then(() => o.w && draw(g, o, 0));
 });
 
-/* Only the row you look at moves, or the scene under the pointer. */
+/* Only the row you look at moves, or the project under the pointer. Nothing starts before the introduction had its moment: the first scroll wakes the drawings, or a few seconds. */
 const items = [...document.querySelectorAll(".project")];
-let over = null;
+let over = null,
+  awake = false;
+const wake = () => {
+  awake = true;
+  look();
+};
 const look = () => {
   let best = 1e9,
     top = 0;
@@ -439,23 +445,25 @@ const look = () => {
       !still &&
         best < 1e9 &&
         r.height > 0 &&
+        (awake || over) &&
         (over ? el === over : Math.abs(r.top - top) < 4),
     );
   }
 };
 items.forEach((el) => {
-  const s = el.querySelector(".scene");
-  s.addEventListener("pointerenter", (e) => {
+  el.addEventListener("pointerenter", (e) => {
     if (e.pointerType === "mouse") {
       over = el;
       look();
     }
   });
-  s.addEventListener("pointerleave", () => {
+  el.addEventListener("pointerleave", () => {
     over = null;
     look();
   });
 });
+setTimeout(wake, 9000);
+addEventListener("scroll", wake, { passive: true, once: true });
 addEventListener("scroll", look, { passive: true });
 addEventListener("resize", look);
 look();

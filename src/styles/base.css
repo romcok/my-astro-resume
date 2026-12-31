@@ -7,6 +7,10 @@
   --blue: #3b82f6;
   --violet: #a855f7;
   --orange: #f97316;
+  /* sizes of text: small, normal, big */
+  --s: 0.875rem;
+  --m: 1.0625rem;
+  --l: 1.375rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 *,
@@ -75,11 +79,15 @@ main {
   container-type: inline-size;
 }
 footer {
-  margin-top: 4.5rem;
   line-height: 2;
   text-align: center;
-  font-size: 0.875rem;
-  color: var(--dim);
+  font-size: var(--s);
+  color: var(--soft);
+}
+/* the heart from the system, the web font would need another 100 kB for it */
+.heart {
+  color: #ef4444;
+  font-family: system-ui, sans-serif;
 }
 
 @media (max-width: 1279px) {
@@ -95,9 +103,6 @@ footer {
   }
 }
 @media (max-width: 639px) {
-  body {
-    font-size: 1rem;
-  }
   main {
     padding: 2.25rem 1.25rem 3rem;
   }

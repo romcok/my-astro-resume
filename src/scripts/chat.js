@@ -48,14 +48,14 @@ if (box && !calm) {
     while (list.children.length > 9) list.firstElementChild.remove();
   };
   (async () => {
-    await wait(3.5);
+    await wait(5);
     for (let t = 1; ; t = (t + 1) % talks.length) {
       for (let i = 0; i < talks[t].length; i++) {
         await visible();
         await say(talks[t][i], i % 2, !i);
         await wait(0.9 + talks[t][i].length * 0.03);
       }
-      await wait(3);
+      await wait(5);
     }
   })();
 }

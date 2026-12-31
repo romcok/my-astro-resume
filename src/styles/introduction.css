@@ -2,8 +2,9 @@
   height: 2rem;
   margin-bottom: 0.375rem;
   overflow: hidden;
-  font-size: 1.25rem;
+  font-size: var(--l);
   line-height: 2rem;
+  letter-spacing: -0.01em;
   color: var(--ink);
 }
 .hi ul {
@@ -32,12 +33,18 @@
 }
 
 /* The heading is a drawing with soft corners (title.svg) used as a mask over the gradient, the text itself stays in the page. */
-.top h2 {
+.title {
+  position: relative;
   width: min(100%, calc(var(--w) * 0.003034em));
   aspect-ratio: var(--w) / var(--h);
   margin: 0.14em 0 0.3em;
-  overflow: hidden;
   font-size: clamp(2.75rem, 6.1vw, 5rem);
+}
+.title > * {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 1em;
   line-height: 1.08;
   font-weight: 700;
   white-space: nowrap;
@@ -46,6 +53,20 @@
   background-size: 160% 100%;
   mask: var(--title) 0 0/100% 100% no-repeat;
   animation: drift 6s ease-in-out infinite alternate;
+}
+/* three slices take over while the heading slips, scripts/title.js */
+.title i {
+  visibility: hidden;
+}
+.slip {
+  filter: drop-shadow(calc(var(--split) * -1) 0 #00e5ff)
+    drop-shadow(var(--split) 0 #ff4d55);
+}
+.slip h2 {
+  opacity: 0;
+}
+.slip i {
+  visibility: visible;
 }
 @keyframes drift {
   to {
@@ -104,7 +125,7 @@
   border-radius: 1.125rem;
   background: #f4f4f6;
   color: var(--soft);
-  font-size: 1rem;
+  font-size: var(--m);
   line-height: 1.5;
 }
 .free svg {
@@ -117,8 +138,8 @@
   display: flex;
   gap: 0.375rem;
   margin-bottom: 0.25rem;
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: var(--m);
+  font-weight: 600;
   color: var(--ink);
 }
 .free a {
@@ -137,12 +158,12 @@
 }
 
 @media (max-width: 1279px) {
-  .top h2 {
+  .title {
     font-size: clamp(3rem, 5.6vw, 4.5rem);
   }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
-  .top h2 {
+  .title {
     font-size: min(9.4vw, 5rem);
   }
   .typed {
@@ -150,7 +171,7 @@
   }
 }
 @media (max-width: 639px) {
-  .top h2 {
+  .title {
     font-size: min(12.4vw, 3.25rem);
   }
   .typed {
@@ -158,7 +179,6 @@
   }
   .about {
     margin-top: 1.25rem;
-    font-size: 1.125rem;
   }
   .free {
     flex-wrap: wrap;
@@ -176,7 +196,7 @@
 }
 @container (max-width:35.99rem) {
   .about {
-    font-size: 1.0625rem;
+    font-size: var(--m);
     line-height: 1.55;
   }
 }
@@ -193,7 +213,7 @@
   }
   .about {
     margin: 0;
-    font-size: 1.0625rem;
+    font-size: var(--m);
     line-height: 1.6;
   }
   .free {
@@ -211,7 +231,7 @@
   }
 }
 /* an even right edge, only where the column is wide enough for it */
-@container (min-width:40rem) {
+@container (min-width:42rem) {
   .about {
     text-align: justify;
     hyphens: manual;
